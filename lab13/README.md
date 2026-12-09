@@ -24,6 +24,8 @@
 
 *Выведите размер объекта в байтах.*
 
+
+
 ### Задание 2 **(2)**
 
 *Запишите класс* **extbox**, *наследующий класс* **box**. *Добавьте в новый класс еще одно поле*
@@ -35,6 +37,84 @@
 
 *Проверьте работу методов.*
 
+класс предок после двоиточия, наследование открытое (public) 
+наследование открытое суперкласс указывается после двоиточия 
+добавилось новое скрытое поле
+в конструкторе ипользуется констр базового класспа
+переопределнны три метода
+в addr и print вызывваются методы бащовго класса
+можем вызвать методы базового класса
+у наследника сохарнился доступ к методам базового класса 
+<img width="772" height="692" alt="изображение" src="https://github.com/user-attachments/assets/94c817d1-e400-4f41-bafc-25064fe86426" />
+
+```
+#include <iostream>
+#include "extbox.hpp"
+int main(){
+    extbox a(10, 8, 5, 2);
+    a.print();
+    a.addr();
+    std::cout<<"volume = "<<a.volume()<<std::endl;
+    std::cout<<"box method = "<<std::endl;
+    a.box::print();
+    a.box::addr();
+    std::cout<<"volume = "<<a.box::volume()<<std::endl;
+}
+class box{
+protected:
+  double length;
+  double width;
+  double height;
+public:
+  box (double len, double wid, double hei) :
+    length(len), width(wid), height(hei){}
+    double volume();
+    void addr();
+    void print();
+
+};
+double box::volume(){
+    return length * width * height;
+}
+void box::addr(){
+    std::cout<<"&length = "<<&length<<std::endl;
+    std::cout<<"&width = "<<&width<<std::endl;
+    std::cout<<"&height = "<<&height<<std::endl;
+}
+void box::print(){
+    std::cout<<"length = "<<length<<std::endl;
+    std::cout<<"width = "<<width<<std::endl;
+    std::cout<<"height = "<<height<<std::endl;
+}
+#pragma once
+#include "box.hpp"
+#include <iostream>
+class extbox : public box{
+protected:
+    double thickness;
+public:
+  extbox (double len, double wid, double hei, double thick) :
+      box (len, wid, hei), thickness(thick){
+      }
+    double volume();
+    void addr();
+    void print();
+};
+double extbox::volume(){
+    return (length - 2*thickness) * (width - 2* thickness) * (height - 2* thickness);
+}
+void extbox::addr(){
+    box::addr();
+    std::cout<<"&thick = "<<&thickness<<std::endl;
+}
+void extbox::print(){
+    box::print();
+    std::cout<<"thick = "<<thickness<<std::endl;
+}
+
+```
+
+
 ### Задание 3 **(2)**
 
 *Создайте по два объекта классов* **box** и **extbox** *на стеке и в куче. Выведите адреса 
@@ -43,6 +123,12 @@
 
 *В отчет запишите выводы.*
 
+<img width="888" height="750" alt="изображение" src="https://github.com/user-attachments/assets/366bfaec-a0ba-4e16-8f29-20b7007b9876" />
+
+новое поле расположилось после существующего (после b)
+язык компилируемый, умеет вызывать методы базового класса
+поэтому новое поле после предыдущего располагаются таким образом 
+тк прогрмма ранее откомпилируемая
 ### Задание 4 **(2)**
 
 *Измените создание одного из объектов* **extbox** *так, чтобы он создавался в куче в куче через указатель на* **box**.
@@ -54,6 +140,11 @@ box *y = new extbox(10, 6, 3, 1);
 *Как компилятор определяет из какого класса следует вызвать метод?*
 
 *В отчет запишите выводы.*
+
+<img width="876" height="660" alt="изображение" src="https://github.com/user-attachments/assets/b527f4c1-77c9-4c11-a078-137b027b5513" />
+
+ранее связывание по типу указателя 
+
 
 ### Задание 5 **(2)**
 
@@ -67,7 +158,15 @@ box *y = new extbox(10, 6, 3, 1);
 * *Проверьте изменился ли вызываемый метод* **volume**.
 
 *В отчет запишите выводы.*
+<img width="604" height="521" alt="изображение" src="https://github.com/user-attachments/assets/fc728ec5-18a1-43d7-9a4b-eb91ae933a1d" />
 
+<img width="887" height="605" alt="изображение" src="https://github.com/user-attachments/assets/a9123533-89a8-40f1-88ce-af79cd2b5b6e" />
+
+<img width="792" height="691" alt="изображение" src="https://github.com/user-attachments/assets/0df97528-b4f1-4e9c-81a7-88de25a21893" />
+
+после добавления виртуальных методов в объект добавился указатель на таблицу виртуальных методов при вызове он обращается к указателю при вызове он обращается к этому методу
+метод вызывает в соответствии с типом содержимого объекта 
+- это поздняя связка
 ### Задание 6 **(3)**
 
 *Напишите программу, в которой будет создаваться вектор из 8 объектов классов* **box** и **extbox**. 
