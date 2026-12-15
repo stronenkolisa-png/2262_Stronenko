@@ -24,7 +24,8 @@
 
 *Выведите размер объекта в байтах.*
 
-
+<img width="690" height="585" alt="image" src="https://github.com/user-attachments/assets/22663b83-f892-456f-a996-7e7fa2dae8b0" />
+У `box` три поля `double` по 8 байт. Размер объекта 24 байта, объём 400
 
 ### Задание 2 **(2)**
 
@@ -113,7 +114,9 @@ void extbox::print(){
 }
 
 ```
+extbox` наследует `box`. Из каждого размера вычитаем две толщины стенки. Внутренний объём 24, внешний 400. В `addr()` и `print()` сначала вызываем методы `box
 
+На стеке и в куче поля идут в одном порядке. `box` занимает 24 байта, `extbox` — 32. Сразу после `height` идёт `thickness`. Объёмы 400 и 24. Между объектами в куче осталось 8 байт
 
 ### Задание 3 **(2)**
 
@@ -123,12 +126,16 @@ void extbox::print(){
 
 *В отчет запишите выводы.*
 
-<img width="888" height="750" alt="изображение" src="https://github.com/user-attachments/assets/366bfaec-a0ba-4e16-8f29-20b7007b9876" />
+<img width="683" height="920" alt="image" src="https://github.com/user-attachments/assets/230381ab-de9e-4702-9fa4-7949546d0f98" />
+
 
 новое поле расположилось после существующего (после b)
 язык компилируемый, умеет вызывать методы базового класса
 поэтому новое поле после предыдущего располагаются таким образом 
 тк прогрмма ранее откомпилируемая
+
+
+
 ### Задание 4 **(2)**
 
 *Измените создание одного из объектов* **extbox** *так, чтобы он создавался в куче в куче через указатель на* **box**.
@@ -144,6 +151,8 @@ box *y = new extbox(10, 6, 3, 1);
 <img width="876" height="660" alt="изображение" src="https://github.com/user-attachments/assets/b527f4c1-77c9-4c11-a078-137b027b5513" />
 
 ранее связывание по типу указателя 
+
+Без `virtual` метод выбирается по типу указателя. Для одной коробки через `box*` получаем 180, через `extbox*` - 32. Это раннее связывание
 
 
 ### Задание 5 **(2)**
@@ -167,13 +176,33 @@ box *y = new extbox(10, 6, 3, 1);
 после добавления виртуальных методов в объект добавился указатель на таблицу виртуальных методов при вызове он обращается к указателю при вызове он обращается к этому методу
 метод вызывает в соответствии с типом содержимого объекта 
 - это поздняя связка
+
+ В начале объекта появился `vptr` - указатель на таблицу виртуальных методов. Указатель занимает 4 байта, ещё 4 байта нужны для выравнивания (`pad`). Поля сместились на 8 байт. Теперь `box` занимает 32 байта, `extbox` - 40. Через `box*` вызывается `extbox::volume()`, результат 32. Это позднее связывание
+
+ <img width="668" height="286" alt="image" src="https://github.com/user-attachments/assets/1ad294dd-7029-4c4e-9d2f-1e3c9bbb25c7" />
+
 ### Задание 6 **(3)**
 
 *Напишите программу, в которой будет создаваться вектор из 8 объектов классов* **box** и **extbox**. 
 *В векторе должны храниться указатели на объекты различных классов. Далее требуется упорядочить коробки
 в векторе по возрастанию их объема.* *После сортировки программа должна выводить размеры коробок.*
 
+<img width="865" height="921" alt="image" src="https://github.com/user-attachments/assets/29a52bda-3c0d-4e07-bdce-02618f6cf688" />
 
+Вектор хранит 8 указателей `box*`. Сравниваем объёмы и меняем указатели местами. Без `virtual` вызывается `box::volume()`, поэтому толщина стенок не учитывается. Для коробки 10 × 6 × 3 получили 180 вместо 32
+
+Сравниваем объёмы и меняем указатели местами. После сортировки получаем 8, 24, 32, 48, 60, 125, 216, 400
+
+```
+2 * 2 * 2  volume = 8
+10 * 8 * 5  thickness = 2  volume = 24
+10 * 6 * 3  thickness = 1  volume = 32
+6 * 6 * 5  thickness = 1  volume = 48
+3 * 4 * 5  volume = 60
+5 * 5 * 5  volume = 125
+8 * 8 * 8  thickness = 1  volume = 216
+10 * 8 * 5  volume = 400
+```
 ### Задание 7 **(4)**
 
 *Запишите класс* **contents** *с полями* **price** и
@@ -196,6 +225,11 @@ box *y = new extbox(10, 6, 3, 1);
 
 *В отчет запишите выводы.*
 
+<img width="676" height="808" alt="image" src="https://github.com/user-attachments/assets/7883bfaf-e60b-4b0d-9f3c-d755c102b143" />
+
+В этой сборке `package` занимает 56 байт. Адреса `box*` и `extbox*` совпадают, а `contents*` указывает на 24 байта раньше. При множественном наследовании компилятор смещает указатель к нужной базовой части объекта. Стоимость доставки - 60 и 23
+
+package` занимает 64 байта. Адреса `box*` и `extbox*` совпадают с адресом посылки. `contents*` указывает на 40 байт дальше. При множественном наследовании приходится учитывать смещение указателей и уточнять, из какого класса вызывать одноимённый метод
 ### Задание 8 **(3)**
 
 *Напишите программу, в которой объявите вектор из указателей типа* **box**. *Создайте несколько объектов разных типов*
@@ -204,6 +238,54 @@ box *y = new extbox(10, 6, 3, 1);
 
 *В отчет запишите пояснения к работе программы.*
 
+<img width="726" height="632" alt="image" src="https://github.com/user-attachments/assets/f3ac9c73-6e8d-422a-8dfb-548d0a46c3b2" />
+
+```
+#pragma once
+#include "extbox.hpp"
+#include "contents.hpp"
+
+class package : public extbox, public contents{
+public:
+    package(double len, double wid, double hei, double thick, double p, double f) :
+        extbox(len, wid, hei, thick), contents(p, f){}
+    double delivery_price() override;
+    void addr() override;
+};
+
+double package::delivery_price(){
+    return contents::delivery_price() + box::volume() * 0.1;
+}
+void package::addr(){
+    extbox::addr();
+    contents::addr();
+}
+```
+
+
+```
+#pragma once
+#include <iostream>
+
+class contents{
+protected:
+    double price;
+    double fragility;
+public:
+    contents(double p, double f) : price(p), fragility(f){}
+    virtual double delivery_price();
+    virtual void addr();
+    virtual ~contents() = default;
+};
+
+double contents::delivery_price(){
+    return price * 0.01 * (1 + fragility);
+}
+void contents::addr(){
+    std::cout<<"&price = "<<&price<<std::endl;
+    std::cout<<"&fragility = "<<&fragility<<std::endl;
+}
+```
 ## Дополнительные задания
 
 ### Задание 1 **(2)**
