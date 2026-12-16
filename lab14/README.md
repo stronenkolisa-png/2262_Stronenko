@@ -14,7 +14,60 @@
 * *Сколько функций abs будет в исполняемом коде? Обоснуйте ответ.*
 * *Какие требования к типам предъявляет каждая из написанных вами функций?*
 
+<img width="575" height="839" alt="изображение" src="https://github.com/user-attachments/assets/25a72823-e2b8-41a2-b4a5-7d149578d744" />
 
+ошибка комплексные
+1- сравнение со значением по умолчанию
+ошибка типы должны совпадать
+
+сколько разных функций и какие требования
+сколько типов столько функций 
+```
+#include <complex>
+#include <string>
+#include <iostream>
+template <typename T>
+T _abs(const T x){
+    if(x < T()){
+        return -x;
+    }else{
+    return x;
+    }
+}
+template <typename T>
+T _min(const T x, const T y){
+    if(x < y){
+        return x;
+    }else{
+    return y;
+    }
+}
+
+template<typename T>
+int _sign(const T x){
+    if(x < T()){
+        return -1;
+    }else if(T() < x){
+    return 1;}
+    else {
+        return 0;
+    }
+}
+
+int main(){
+    int x = -3;
+    double y = -2.8;
+    std::complex<double> z = {-3.0, 0.5};
+    std::string s = "hello world";
+    std::cout<< _abs(x) << std::endl;
+    std::cout<< _abs(y) << std::endl;
+    std::cout<< _min(x, 10)<< std::endl;
+    std::cout<< _min(y, 6.7)<<std::endl;
+    std::cout<< _min(s, string("goodbye world")<<std::endl;
+    std::cout<< _sign(x)<<std::endl;
+
+}
+```
 ### Задание 2 **(2)**
 
 *Напишите шаблонную функцию*
@@ -39,7 +92,9 @@ int main () {
     return 0;
 }
 ```
+<img width="1269" height="739" alt="изображение" src="https://github.com/user-attachments/assets/b04b536c-2369-44ef-b9bf-defc4412fdbe" />
 
+мы используем 
 
 ### Задание 4 **(2)**
 
@@ -116,7 +171,9 @@ int main () {
     return 0;
 }
 ```
+<img width="703" height="840" alt="изображение" src="https://github.com/user-attachments/assets/569c9655-fdf6-4935-9759-8cff7398c479" />
 
+функция range вычисляет разность между максимальными и минимальными элементами для любых контейнеров с помощью итераторов 
 
 ### Задание 7 **(3)**
 
