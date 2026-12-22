@@ -79,6 +79,8 @@ int main(){
 
 <img width="1290" height="666" alt="image" src="https://github.com/user-attachments/assets/c7eb0e6e-941a-487e-a526-a47dc0d5d0f3" />
 Фильтр `filter` копирует в новый вектор только те элементы, для которых pred возвращает true
+
+
 ### Задание 3 **(2)**
 
 *В чем ошибка следующей программы? Можно ли ее исправить?*
