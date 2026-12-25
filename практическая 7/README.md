@@ -36,37 +36,54 @@ for x in seq:
 
 ### Задание 3
 ```
-n = int(input())
-a = list(map(int, input().split()))
-mx = a[0]
-count = 0
-ans = []
-for x in a:
-    if x > mx:
-        mx = x
-        count = 1
-    elif x == mx:
-        count += 1
-    ans.append(str(mx))
-    ans.append(str(count))
-print(" ".join(ans))
+n, m = map(int, input().split())
+path = list(map(int, input().split()))
+matrix = []
+for i in range(n):
+    row = []
+    for j in range(n):
+        row.append(0)
+    matrix.append(row)
+for k in range(m - 1):
+    u = path[k] - 1
+    v = path[k + 1] - 1
+    matrix[u][v] = 1
+    matrix[v][u] = 1
+for i in range(n):
+    for j in range(n):
+        print(matrix[i][j], end=" ")
+    print()
 ```
-проходим по числам один раз: если число больше максимума - обновляем рекорд и ставим счётчик на 1, если равно - прибавляем 1 к счётчику, после каждого шага сохраняем оба значения и в конце выводим их в одну строку
+Сначала с помощью двух вложенных циклов мы создаём таблицу n × n из нулей, затем по очереди берём соседние вершины из пути, переводим их номера в индексы (вычитая 1) и ставим 1 в обе симметричные ячейки таблицы. В конце выводим таблицу на экран
 
 ### Задание 4
 ```
 n = int(input())
-a = [0] + list(map(int, input().split()))
-
-path = []
-curr = 1
-
-while curr != 0:
-    path.append(curr)
-    curr = a[curr]
-
-ans = path + path[-2::-1]
-print(*ans)
+v = list(map(int, input().split()))
+m = min(v)
+water = 0
+for x in v:
+    if x == m:
+        break
+    water += x - m
+print(water)
 ```
-переходим по цепочке зависимостей, пока не встретим кабинет со значением 0 (где справку дают без условий), затем выводим весь пройденный путь вперёд и добавляем к нему этот же путь в обратном порядке (без повторного захода в последний кабинет)
-
+Находим минимальный объём бочки. До первой минимальной бочки складываем разницы между объёмом каждой бочки и минимальным объёмом. Выводим полученную сумму.
+### Задание 5
+```
+t = int(input())
+for _ in range(t):
+    n, m = map(int, input().split())
+    n, m = min(n, m), max(n, m)
+    if n == 1 or n * m % 2 == 0:
+        print(1)
+    else:
+        s = n * m // 2 + 1
+        for i in range(n // 2 + 1, n):
+            if s % i <= 1:
+                print(2)
+                break
+        else:
+            print(3)
+```
+Если одна сторона равна 1 или количество плиток чётное, нужен один разлом, иначе проверяем, можно ли отделить половину шоколадки двумя разломами, если нельзя, потребуется три разлома.
